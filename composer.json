@@ -1,0 +1,6 @@
+{
+  "require": {
+    "railsware/mailtrap-php": "^2.0"
+  },
+  "description": "SurveyHub \u2013 PHP Survey Application"
+}
