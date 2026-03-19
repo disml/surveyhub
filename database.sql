@@ -163,3 +163,10 @@ VALUES (
     'admin',
     1
 );
+
+-- ----------------------------
+-- INDEX OPTIMIZATIONS
+-- ----------------------------
+ALTER TABLE responses ADD INDEX idx_token (response_token);
+ALTER TABLE email_invitations ADD INDEX idx_token (invitation_token);
+ALTER TABLE payments ADD INDEX idx_status (status);
