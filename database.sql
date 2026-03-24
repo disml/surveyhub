@@ -170,3 +170,15 @@ VALUES (
 ALTER TABLE responses ADD INDEX idx_token (response_token);
 ALTER TABLE email_invitations ADD INDEX idx_token (invitation_token);
 ALTER TABLE payments ADD INDEX idx_status (status);
+
+-- ----------------------------
+-- CLEANUP: remove expired tokens
+-- ----------------------------
+DELIMITER $$
+CREATE PROCEDURE IF NOT EXISTS cleanup_expired_tokens()
+BEGIN
+    DELETE FROM email_invitations
+    WHERE status = 'sent'
+      AND sent_at < DATE_SUB(NOW(), INTERVAL 7 DAY);
+END $$
+DELIMITER ;
