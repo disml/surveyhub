@@ -7,7 +7,7 @@ function startSecureSession(): void {
         session_set_cookie_params([
             'lifetime' => SESSION_LIFETIME,
             'path'     => '/',
-            'secure'   => false,   // set true on HTTPS
+            'secure'   => isset($_SERVER['HTTPS']),
             'httponly' => true,
             'samesite' => 'Strict',
         ]);
