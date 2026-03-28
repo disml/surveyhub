@@ -1,5 +1,9 @@
 # SurveyHub – Local Installation Guide
 
+## Overview
+SurveyHub is a web-based survey platform built with PHP and MySQL.
+It supports user registration, survey creation, result analytics, and premium features via PayPal.
+
 ## Requirements
 - PHP 8.1+
 - MySQL 5.7+ / MariaDB 10+
