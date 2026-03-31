@@ -182,3 +182,17 @@ BEGIN
       AND sent_at < DATE_SUB(NOW(), INTERVAL 7 DAY);
 END $$
 DELIMITER ;
+
+-- ----------------------------
+-- VIEW: survey response counts
+-- ----------------------------
+CREATE OR REPLACE VIEW v_survey_stats AS
+SELECT
+    s.survey_id,
+    s.title,
+    s.user_id,
+    COUNT(DISTINCT r.response_id) AS total_responses,
+    MAX(r.submitted_at)           AS last_response_at
+FROM surveys s
+LEFT JOIN responses r ON r.survey_id = s.survey_id
+GROUP BY s.survey_id, s.title, s.user_id;
