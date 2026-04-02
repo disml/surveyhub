@@ -209,3 +209,21 @@ function renderPayPalButton(planType, containerId, clientId) {
         }
     }).render('#' + containerId);
 }
+
+// ── Password strength indicator ───────────────────
+$('#password').on('input', function () {
+    var val = $(this).val();
+    var strength = 0;
+    if (val.length >= 8) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+    var labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    var colors = ['', '#dc2626', '#d97706', '#16a34a', '#5046e4'];
+    var $bar = $('#pwd-strength-bar');
+    var $lbl = $('#pwd-strength-label');
+    if ($bar.length) {
+        $bar.css({ width: (strength * 25) + '%', background: colors[strength] });
+        $lbl.text(labels[strength]).css('color', colors[strength]);
+    }
+});
