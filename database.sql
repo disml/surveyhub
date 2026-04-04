@@ -196,3 +196,8 @@ SELECT
 FROM surveys s
 LEFT JOIN responses r ON r.survey_id = s.survey_id
 GROUP BY s.survey_id, s.title, s.user_id;
+
+-- ----------------------------
+-- FIX: add missing index on files.survey_id
+-- ----------------------------
+ALTER TABLE files ADD INDEX IF NOT EXISTS idx_survey (survey_id);
