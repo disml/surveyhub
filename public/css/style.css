@@ -57,7 +57,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--indigo); text-decoration: none; transition: color .15s; }
+a { color: var(--indigo); text-decoration: none; transition: color .15s ease; }
 a:hover { color: var(--indigo-dark); text-decoration: underline; }
 img { max-width: 100%; display: block; }
 
@@ -299,7 +299,7 @@ tr:hover td { background: #fafafa; }
 
 /* ── Footer ──────────────────────────────────────────────── */
 .site-footer { background: var(--white); border-top: 1px solid var(--border); color: var(--subtle); text-align: center; padding: 22px; font-size: 13px;  }
-.site-footer a { color: var(--subtle); transition: color .15s; }
+.site-footer a { color: var(--subtle); transition: color .15s ease; }
 .site-footer a:hover { color: var(--indigo); text-decoration: none; }
 .site-footer p + p { margin-top: 5px; }
 
@@ -332,3 +332,7 @@ tr:hover td { background: #fafafa; }
   .form-row { flex-direction: column; }
   .btn { width: 100%; justify-content: center; }
 }
+
+/* ── Button fix: consistent hover transition ─────── */
+.btn { transition: background .2s ease, transform .1s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(0.98); }
