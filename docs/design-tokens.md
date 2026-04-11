@@ -3,7 +3,7 @@
 ## Color Palette
 | Token | Hex | Usage |
 |---|---|---|
-| `--indigo` | `#5046e4` | Primary brand, CTAs |
+| `--indigo` | `#5046e4` | Primary brand, CTAs, links |
 | `--indigo-dark` | `#3f37c9` | Hover states |
 | `--indigo-light` | `#ededfc` | Backgrounds, tags |
 | `--success` | `#16a34a` | Confirmations |

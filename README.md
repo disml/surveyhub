@@ -1,7 +1,7 @@
 # SurveyHub – Local Installation Guide
 
 ## Overview
-SurveyHub is a web-based survey platform built with PHP and MySQL.
+SurveyHub is a web-based survey platform built for FSHNI students built with PHP and MySQL.
 It supports user registration, survey creation, result analytics, and premium features via PayPal.
 
 ## Requirements
