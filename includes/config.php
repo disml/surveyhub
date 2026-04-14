@@ -30,7 +30,8 @@ define('MAIL_USERNAME',   'shkurtaflorian007@gmail.com');
 define('MAIL_PASSWORD',   'cekl kmtv fhfc ydbn');
 define('MAIL_ENCRYPTION', 'tls');
 define('MAIL_FROM_EMAIL', 'shkurtaflorian007@gmail.com');
-define('MAIL_FROM_NAME',  APP_NAME);
+define("MAIL_FROM_NAME",  APP_NAME);
+define("MAIL_REPLY_TO", MAIL_FROM_EMAIL);
 
 // ── Email enkriptim ───────────────────────────────────────────
 define('ENCRYPT_EMAIL_IN_DB', false);
