@@ -336,3 +336,10 @@ tr:hover td { background: #fafafa; }
 /* ── Button fix: consistent hover transition ─────── */
 .btn { transition: background .2s ease, transform .1s ease, box-shadow .2s ease; }
 .btn:active { transform: scale(0.98); }
+
+/* ── Survey results progress bars ───────────────── */
+.result-bar-wrap { background: var(--border); border-radius: 99px; height: 10px; overflow: hidden; }
+.result-bar-fill { height: 100%; background: var(--indigo); border-radius: 99px;
+  transition: width .6s cubic-bezier(.4,0,.2,1); }
+.result-stat { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.result-stat .pct { font-weight: 700; color: var(--indigo); min-width: 40px; text-align: right; }
