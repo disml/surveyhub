@@ -45,6 +45,7 @@ function currentUser(): array|false {
     return DB::one('SELECT * FROM users WHERE user_id = ?', [$_SESSION['user_id']]);
 }
 
+// TODO: add brute-force rate limiting
 function loginUser(array $user): void {
     startSecureSession();
     session_regenerate_id(true);
@@ -112,4 +113,25 @@ function verifyCsrf(bool $regenerate = false): void {
         die('CSRF validation failed.');
     }
     if ($regenerate) { unset($_SESSION["csrf_token"]); }
+}
+
+function recordLoginAttempt(string $ip): void {
+    startSecureSession();
+    $key = 'login_attempts_' . md5($ip);
+    $_SESSION[$key] = ($_SESSION[$key] ?? 0) + 1;
+    $_SESSION[$key . '_time'] = time();
+}
+
+function isLoginBlocked(string $ip): bool {
+    startSecureSession();
+    $key = 'login_attempts_' . md5($ip);
+    $attempts = $_SESSION[$key] ?? 0;
+    $lastTime = $_SESSION[$key . '_time'] ?? 0;
+    if ($attempts >= 5 && (time() - $lastTime) < 600) {
+        return true;
+    }
+    if ((time() - $lastTime) >= 600) {
+        unset($_SESSION[$key], $_SESSION[$key . '_time']);
+    }
+    return false;
 }
