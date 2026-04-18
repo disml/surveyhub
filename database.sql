@@ -216,3 +216,20 @@ CREATE TABLE IF NOT EXISTS password_resets (
     INDEX idx_token (token),
     INDEX idx_user  (user_id)
 ) ENGINE=InnoDB;
+
+-- ----------------------------
+-- 12. AUDIT LOG
+-- ----------------------------
+CREATE TABLE IF NOT EXISTS audit_log (
+    log_id      INT AUTO_INCREMENT PRIMARY KEY,
+    user_id     INT         DEFAULT NULL,
+    action      VARCHAR(100) NOT NULL,
+    target_type VARCHAR(50)  DEFAULT NULL,
+    target_id   INT          DEFAULT NULL,
+    ip_address  VARCHAR(45)  DEFAULT NULL,
+    created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE SET NULL,
+    INDEX idx_user   (user_id),
+    INDEX idx_action (action),
+    INDEX idx_created (created_at)
+) ENGINE=InnoDB;
