@@ -67,7 +67,7 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid var(--border);
   display: flex; align-items: center;
   padding: 0 28px; height: 60px;
-  position: sticky; top: 0; z-index: 100;
+  position: sticky; top: 0; z-index: 200;
   box-shadow: var(--shadow-xs);
 }
 .nav-brand {
@@ -343,3 +343,8 @@ tr:hover td { background: #fafafa; }
   transition: width .6s cubic-bezier(.4,0,.2,1); }
 .result-stat { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .result-stat .pct { font-weight: 700; color: var(--indigo); min-width: 40px; text-align: right; }
+
+/* ── Flash message fix ───────────────────────────── */
+#flash-msg { position: fixed; top: 72px; right: 20px; z-index: 999;
+  max-width: 360px; animation: slideIn .3s ease; }
+@keyframes slideIn { from { opacity:0; transform: translateY(-10px); } to { opacity:1; transform:translateY(0); } }
