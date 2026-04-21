@@ -1,3 +1,4 @@
+<?php // survey_responses_export.php - fixed UTF-8 BOM for Excel
 <?php
 require_once 'includes/config.php';
 require_once 'includes/auth.php';
@@ -11,7 +12,7 @@ if (!$survey) die('Survey not found.');
 $responses  = DB::all('SELECT * FROM responses WHERE survey_id=? ORDER BY submitted_at',[$surveyId]);
 $questions  = DB::all('SELECT * FROM questions WHERE survey_id=? ORDER BY sort_order',[$surveyId]);
 
-header('Content-Type: text/csv; charset=UTF-8');
+header('Content-Type: text/csv; charset=UTF-8; charset=UTF-8');
 header('Content-Disposition: attachment; filename="survey_'.$surveyId.'_responses_'.date('Ymd').'.csv"');
 $out = fopen('php://output','w');
 fprintf($out, chr(0xEF).chr(0xBB).chr(0xBF)); // UTF-8 BOM
