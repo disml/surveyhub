@@ -112,6 +112,9 @@ surveys_app/
 └── composer.json
 ```
 
+## Screenshots
+Screenshots available in `docs/screenshots/` (not tracked in git).
+
 ## PayPal Testing
 Use PayPal Sandbox buyer account credentials to test payments.
 Create test accounts at: https://developer.paypal.com/dashboard/accounts
