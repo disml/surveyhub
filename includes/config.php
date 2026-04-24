@@ -18,7 +18,8 @@ define('APP_NAME',   'SurveyHub');
 define('APP_URL',    'http://lulu.42web.io');
 define('UPLOAD_DIR', __DIR__ . '/../public/uploads/');
 define('UPLOAD_MAX_SIZE',    5 * 1024 * 1024);
-define('ALLOWED_EXTENSIONS', ['csv', 'txt', 'pdf', 'png', 'jpg', 'jpeg']);
+define("ALLOWED_EXTENSIONS", ["csv", "txt", "pdf", "png", "jpg", "jpeg"]);
+define("ALLOWED_MIME_TYPES", ["text/csv","text/plain","application/pdf","image/png","image/jpeg"]);
 
 // ── Session ──────────────────────────────────────────────────
 define('SESSION_LIFETIME', 3600);
