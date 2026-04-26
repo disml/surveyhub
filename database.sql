@@ -233,3 +233,10 @@ CREATE TABLE IF NOT EXISTS audit_log (
     INDEX idx_action (action),
     INDEX idx_created (created_at)
 ) ENGINE=InnoDB;
+
+-- ----------------------------
+-- PERF: composite indexes
+-- ----------------------------
+ALTER TABLE responses     ADD INDEX IF NOT EXISTS idx_survey_submitted (survey_id, submitted_at);
+ALTER TABLE response_answers ADD INDEX IF NOT EXISTS idx_resp_question (response_id, question_id);
+ALTER TABLE surveys        ADD INDEX IF NOT EXISTS idx_user_active (user_id, is_active);
