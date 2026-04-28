@@ -227,3 +227,23 @@ $('#password').on('input', function () {
         $lbl.text(labels[strength]).css('color', colors[strength]);
     }
 });
+
+// ── Drag-and-drop question reordering ─────────────
+$(document).on('mousedown', '.question-handle', function () {
+    var $block = $(this).closest('.question-block');
+    $block.addClass('dragging');
+});
+$(document).on('mouseup', function () {
+    $('.question-block.dragging').removeClass('dragging');
+});
+
+// ── Character counter for textarea ────────────────
+$(document).on('input', 'textarea[maxlength]', function () {
+    var max = $(this).attr('maxlength');
+    var len = $(this).val().length;
+    var $counter = $(this).siblings('.char-counter');
+    if ($counter.length) {
+        $counter.text(len + ' / ' + max);
+        $counter.toggleClass('text-danger', len > max * 0.9);
+    }
+});
