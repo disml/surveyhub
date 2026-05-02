@@ -1,5 +1,9 @@
 # SurveyHub – Local Installation Guide
 
+## Overview
+SurveyHub is a web-based survey platform built for FSHNI students built with PHP and MySQL.
+It supports user registration, survey creation, result analytics, and premium features via PayPal.
+
 ## Requirements
 - PHP 8.1+
 - MySQL 5.7+ / MariaDB 10+
@@ -107,6 +111,9 @@ surveys_app/
 ├── database.sql         ← Database schema
 └── composer.json
 ```
+
+## Screenshots
+Screenshots available in `docs/screenshots/` (not tracked in git).
 
 ## PayPal Testing
 Use PayPal Sandbox buyer account credentials to test payments.
