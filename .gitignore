@@ -4,3 +4,6 @@ vendor/
 .DS_Store
 public/uploads/*
 !public/uploads/.htaccess
+includes/PHPMailer/
+*.DS_Store
+Thumbs.db
