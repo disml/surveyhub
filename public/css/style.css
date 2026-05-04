@@ -348,3 +348,8 @@ tr:hover td { background: #fafafa; }
 #flash-msg { position: fixed; top: 72px; right: 20px; z-index: 999;
   max-width: 360px; animation: slideIn .3s ease; }
 @keyframes slideIn { from { opacity:0; transform: translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── Input focus ring fix for accessibility ─────── */
+.form-control:focus { outline: none; border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(80,70,228,.15); }
+.form-control:focus-visible { outline: 2px solid var(--indigo); outline-offset: 1px; }
