@@ -240,3 +240,22 @@ CREATE TABLE IF NOT EXISTS audit_log (
 ALTER TABLE responses     ADD INDEX IF NOT EXISTS idx_survey_submitted (survey_id, submitted_at);
 ALTER TABLE response_answers ADD INDEX IF NOT EXISTS idx_resp_question (response_id, question_id);
 ALTER TABLE surveys        ADD INDEX IF NOT EXISTS idx_user_active (user_id, is_active);
+
+-- ----------------------------
+-- VIEW: admin user overview
+-- ----------------------------
+CREATE OR REPLACE VIEW v_admin_users AS
+SELECT
+    u.user_id,
+    u.username,
+    u.role,
+    u.is_active,
+    u.is_premium,
+    u.premium_until,
+    u.created_at,
+    COUNT(DISTINCT s.survey_id)  AS total_surveys,
+    COUNT(DISTINCT p.payment_id) AS total_payments
+FROM users u
+LEFT JOIN surveys  s ON s.user_id = u.user_id
+LEFT JOIN payments p ON p.user_id = u.user_id AND p.status = 'completed'
+GROUP BY u.user_id;
