@@ -15,6 +15,7 @@
 1. Open public survey link
 2. Fill in answers
 3. Submit → confirmation screen
+4. Anonymous responses: no login required
 
 ## Admin Flow
 1. Login as admin
