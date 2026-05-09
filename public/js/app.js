@@ -247,3 +247,19 @@ $(document).on('input', 'textarea[maxlength]', function () {
         $counter.toggleClass('text-danger', len > max * 0.9);
     }
 });
+
+// ── Copy survey link to clipboard ─────────────────
+$(document).on('click', '.btn-copy-link', function () {
+    var url = $(this).data('url');
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+            var $btn = $(this);
+            $btn.text('Copied!');
+            setTimeout(function () { $btn.text('Copy Link'); }, 2000);
+        }.bind(this));
+    } else {
+        var $tmp = $('<input>').val(url).appendTo('body').select();
+        document.execCommand('copy');
+        $tmp.remove();
+    }
+});
