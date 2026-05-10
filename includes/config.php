@@ -7,7 +7,7 @@
 define('DB_HOST',    'sql107.infinityfree.com'); // ← konfirmo nga MySQL Databases panel
 define('DB_NAME',    'if0_41963523_surveyhub');  // ← emri i DB pas krijimit
 define('DB_USER',    'if0_41963523');
-define('DB_PASS',    'QBIDktor66');
+define('DB_PASS',    getenv('DB_PASS') ?: '');
 define('DB_CHARSET', 'utf8mb4');
 
 // ── Encryption ───────────────────────────────────────────────
@@ -28,7 +28,7 @@ define('SESSION_LIFETIME', 3600);
 define('MAIL_HOST',       'smtp.gmail.com');
 define('MAIL_PORT',       587);
 define('MAIL_USERNAME',   'shkurtaflorian007@gmail.com');
-define('MAIL_PASSWORD',   'cekl kmtv fhfc ydbn');
+define('MAIL_PASSWORD',   getenv('MAIL_PASSWORD') ?: '');
 define('MAIL_ENCRYPTION', 'tls');
 define('MAIL_FROM_EMAIL', 'shkurtaflorian007@gmail.com');
 define("MAIL_FROM_NAME",  APP_NAME);
