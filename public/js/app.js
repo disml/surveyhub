@@ -263,3 +263,11 @@ $(document).on('click', '.btn-copy-link', function () {
         $tmp.remove();
     }
 });
+
+// ── Form submit loading spinner ───────────────────
+$(document).on('submit', 'form.with-loader', function () {
+    var $btn = $(this).find('[type="submit"]');
+    $btn.prop('disabled', true).html(
+        '<span class="spinner"></span> Saving...'
+    );
+});

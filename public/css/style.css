@@ -362,3 +362,10 @@ tr:hover td { background: #fafafa; }
 .plan-card .plan-price sup { font-size: 1.2rem; vertical-align: super; }
 .plan-badge { background: var(--indigo); color: #fff; font-size: .7rem;
   font-weight: 700; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; }
+
+/* ── Loading spinner ─────────────────────────────── */
+.spinner { display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+  border-radius: 50%; animation: spin .6s linear infinite;
+  vertical-align: middle; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
