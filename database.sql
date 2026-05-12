@@ -259,3 +259,10 @@ FROM users u
 LEFT JOIN surveys  s ON s.user_id = u.user_id
 LEFT JOIN payments p ON p.user_id = u.user_id AND p.status = 'completed'
 GROUP BY u.user_id;
+
+-- ----------------------------
+-- FIX: ensure utf8mb4 on all tables
+-- ----------------------------
+ALTER TABLE email_invitations CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+ALTER TABLE responses         CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+ALTER TABLE response_answers  CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
