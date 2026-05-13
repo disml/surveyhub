@@ -41,7 +41,8 @@ define('ENCRYPT_EMAIL_IN_DB', false);
 define('PAYPAL_MODE',          'sandbox');
 define('PAYPAL_CLIENT_ID',     'AV-oQueBuT6b574JTn36q1_xljuo7ythLPI7sYFHCl8j8m1OktHEby5-hwxbUVJdp-Xs-aZSQzaqPExl');
 define('PAYPAL_CLIENT_SECRET', 'EJtXqcaDRe1jLdaqMr7CQjHPThMj6Kls6XL5JnMTkaxazaRkueNGqhCPnJ1oLlk2t8gBwU7foBz-3W9F');
-define('PAYPAL_CURRENCY',      'USD');
+define("PAYPAL_CURRENCY",      "USD");
+define("PAYPAL_WEBHOOK_ID", "");
 
 // ── Pricing ───────────────────────────────────────────────────
 define('PLAN_PREMIUM_MONTH_PRICE', '9.99');
