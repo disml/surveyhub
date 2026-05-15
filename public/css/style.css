@@ -353,3 +353,12 @@ tr:hover td { background: #fafafa; }
 .form-control:focus { outline: none; border-color: var(--indigo);
   box-shadow: 0 0 0 3px rgba(80,70,228,.15); }
 .form-control:focus-visible { outline: 2px solid var(--indigo); outline-offset: 1px; }
+
+/* ── Premium / pricing card styles ─────────────── */
+.plan-card { border: 2px solid var(--border); border-radius: var(--radius-lg);
+  padding: 32px 28px; text-align: center; transition: border-color .2s, box-shadow .2s; }
+.plan-card:hover, .plan-card.featured { border-color: var(--indigo); box-shadow: var(--shadow-lg); }
+.plan-card .plan-price { font-size: 2.4rem; font-weight: 800; color: var(--dark); }
+.plan-card .plan-price sup { font-size: 1.2rem; vertical-align: super; }
+.plan-badge { background: var(--indigo); color: #fff; font-size: .7rem;
+  font-weight: 700; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; }
