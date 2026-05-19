@@ -80,3 +80,13 @@ function decryptField(string $value): string {
     $result = openssl_decrypt($enc, 'AES-256-CBC', $key, 0, $iv);
     return $result !== false ? $result : $value;
 }
+
+    // Reset connection (useful for long-running scripts)
+    public static function reset(): void {
+        self::$instance = null;
+    }
+
+function dbReconnect(): void {
+    DB::reset();
+    DB::getInstance();
+}

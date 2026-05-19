@@ -135,3 +135,15 @@ function isLoginBlocked(string $ip): bool {
     }
     return false;
 }
+
+function sanitizeInt(mixed $value): int {
+    return (int) filter_var($value, FILTER_SANITIZE_NUMBER_INT);
+}
+
+function sanitizeEmail(string $value): string|false {
+    return filter_var(trim($value), FILTER_SANITIZE_EMAIL);
+}
+
+function validateEmail(string $value): bool {
+    return (bool) filter_var($value, FILTER_VALIDATE_EMAIL);
+}
