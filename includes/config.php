@@ -15,7 +15,7 @@ define('ENCRYPTION_KEY', 'surveys_secret_key_32chars_here!');
 
 // ── Application ──────────────────────────────────────────────
 define('APP_NAME',   'SurveyHub');
-define('APP_URL',    'http://lulu.42web.io');
+define('APP_URL',    getenv('APP_URL') ?: 'http://localhost/surveys_app');
 define('UPLOAD_DIR', __DIR__ . '/../public/uploads/');
 define('UPLOAD_MAX_SIZE',    5 * 1024 * 1024);
 define("ALLOWED_EXTENSIONS", ["csv", "txt", "pdf", "png", "jpg", "jpeg"]);
@@ -52,5 +52,6 @@ define('PLAN_PREMIUM_YEAR_PRICE',  '79.99');
 date_default_timezone_set('Europe/Tirane');
 
 // ── Errors (fik në production) ────────────────────────────────
+// Production: errors suppressed
 error_reporting(0);
 ini_set('display_errors', 0);
