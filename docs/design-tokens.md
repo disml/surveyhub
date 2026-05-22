@@ -28,3 +28,11 @@
 - Small: 6px (inputs)
 - Default: 9px (cards)
 - Large: 14px (modals)
+
+## Shadows
+| Token | Value | Usage |
+|---|---|---|
+| `--shadow-xs` | `0 1px 2px rgba(0,0,0,.05)` | Navbar |
+| `--shadow-sm` | `0 1px 3px rgba(0,0,0,.06)` | Inputs |
+| `--shadow` | `0 2px 8px rgba(0,0,0,.07)` | Cards |
+| `--shadow-lg` | `0 8px 32px rgba(0,0,0,.09)` | Modals, dropdowns |
