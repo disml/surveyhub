@@ -266,3 +266,17 @@ GROUP BY u.user_id;
 ALTER TABLE email_invitations CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ALTER TABLE responses         CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ALTER TABLE response_answers  CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- ----------------------------
+-- SEED DATA (test/dev only)
+-- ----------------------------
+-- Test creator user (password: Test@1234)
+INSERT IGNORE INTO users (username, email, password_hash, role, is_active)
+VALUES ('testuser', 'testuser@example.com',
+        '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+        'creator', 1);
+
+-- Sample survey
+INSERT IGNORE INTO surveys (user_id, title, description, is_active, is_anonymous)
+SELECT user_id, 'Sample Survey', 'This is a sample survey for testing.', 1, 1
+FROM users WHERE username = 'testuser' LIMIT 1;
