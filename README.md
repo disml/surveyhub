@@ -123,3 +123,15 @@ Create test accounts at: https://developer.paypal.com/dashboard/accounts
 1. Go to https://mailtrap.io and create a free account
 2. Create an inbox → copy SMTP credentials to config.php
 3. All emails sent by the app will appear in your Mailtrap inbox
+
+## Team
+| Name | GitHub | Role |
+|---|---|---|
+| Florian Shkurta | florianshkurta-web | Project Manager |
+| Eno Hoxha | EnoHxh | Analyst / Designer |
+| Erisa Sinani | erisa12s | Backend Developer |
+| Dorina Hysko | dorinahysko | Frontend Developer |
+| Dorjan Kasamaj | dsim | Database Admin |
+
+## License
+Academic project — FSHNI, 2026.
